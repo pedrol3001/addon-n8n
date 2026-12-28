@@ -3,13 +3,18 @@ name: PR Labels
 
 # yamllint disable-line rule:truthy
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
+      - reopened
+      - ready_for_review
       - labeled
       - unlabeled
       - synchronize
 
+permissions: {}
+
 jobs:
   workflows:
+    if: ${{ !github.event.pull_request.draft }}
     uses: hassio-addons/workflows/.github/workflows/pr-labels.yaml@main

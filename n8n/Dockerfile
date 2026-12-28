@@ -9,8 +9,10 @@ ARG N8N_VERSION=1.33.1
 # Set shell
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
+# Keep musl and musl-dev on the same Alpine revision when the package index advances.
 # hadolint ignore=DL3018
-RUN apk add --no-cache --virtual .build-dependencies \
+RUN apk add --no-cache --upgrade musl musl-utils \
+    && apk add --no-cache --virtual .build-dependencies \
     build-base \
     linux-headers \
     py3-pip \
